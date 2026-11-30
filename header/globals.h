@@ -5,11 +5,20 @@
 
 enum Const_Window
 {
-   WINDOW_WIDTH = 1280,
-   WINDOW_HEIGHT = 1024
+    WINDOW_WIDTH = 1600,
+    WINDOW_HEIGHT = 900
+
+//   WINDOW_WIDTH = 1600,
+//   WINDOW_HEIGHT = 1024
 
 //   WINDOW_WIDTH  = 1920,
 //   WINDOW_HEIGHT = 1080
+};
+
+enum Const_Window_Position
+{
+   WINDOW_POSITION_X = 0,
+   WINDOW_POSITION_Y = 0
 };
 
 static float const PI = 3.141593f;

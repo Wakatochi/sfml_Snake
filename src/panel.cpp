@@ -11,7 +11,6 @@ Panel::Panel()
    m_scoreHandler.initText(m_font);
 
    m_shape.setTexture(&m_texture);
-   m_shape.setTextureRect(IntRect(0, 0, (float)Const_Window::WINDOW_WIDTH, 32));
 }
 
 Panel::~Panel()

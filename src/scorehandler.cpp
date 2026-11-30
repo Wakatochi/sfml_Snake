@@ -23,6 +23,10 @@ ScoreHandler::ScoreHandler(Font& font)
    m_scoreText.setFillColor(Color::Green);
    m_scoreText.setPosition(m_xPos, m_yPos);
 
+   m_scoreDisplay = RectangleShape(Vector2f(200.0f, 15.0f));
+   m_scoreDisplay.setFillColor(Color::Black);
+   m_scoreDisplay.setPosition(m_xPos - 5.0f, m_yPos - 3.0f);
+
    // DEBUG INFO
    m_angle.setString(toStringf(0.0f));
    m_angle.setFont(font);
@@ -44,12 +48,20 @@ ScoreHandler::initText(Font& font)
    m_scoreText.setFillColor(Color::Green);
    m_scoreText.setPosition(m_xPos, m_yPos);
 
+   m_scoreDisplay = RectangleShape(Vector2f(200.0f, 18.0f));
+   m_scoreDisplay.setFillColor(Color::Black);
+   m_scoreDisplay.setPosition(m_xPos - 5.0f, m_yPos - 3.0f);
+
    // DEBUG INFO
    m_angle.setString(toStringf(0.0f));
    m_angle.setFont(font);
    m_angle.setCharacterSize(12);
    m_angle.setFillColor(Color::Magenta);
-   m_angle.setPosition(m_xPos + 200.0f, m_yPos);
+   m_angle.setPosition(Const_Window::WINDOW_WIDTH - 100.0f, m_yPos);
+
+   m_angleDisplay = RectangleShape(Vector2f(100.0f, 18.0f));
+   m_angleDisplay.setFillColor(Color::Black);
+   m_angleDisplay.setPosition(Const_Window::WINDOW_WIDTH - 105.0f, m_yPos - 3.0f);
 }
 
 void
@@ -74,6 +86,9 @@ void
 ScoreHandler::Draw(RenderWindow& window)
 {
    m_scoreText.setString("Score: " + toString(m_score));
+   
+   window.draw(m_scoreDisplay);
+   window.draw(m_angleDisplay);
 
    window.draw(m_scoreText);
    window.draw(m_angle);

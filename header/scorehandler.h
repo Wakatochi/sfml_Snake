@@ -29,6 +29,9 @@ class ScoreHandler
       int m_score;
       int m_multiplier;
 
+      RectangleShape m_scoreDisplay;
+      RectangleShape m_angleDisplay;
+
       float m_xPos;
       float m_yPos;
 

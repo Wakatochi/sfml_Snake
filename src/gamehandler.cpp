@@ -34,7 +34,7 @@ GameHandler::GameHandler(RenderWindow* window)
       m_pellets[i] = new Pellets();
 
       float x = static_cast<float>(rand() % Const_Window::WINDOW_WIDTH);
-      float y = static_cast<float>(rand() % Const_Window::WINDOW_HEIGHT);
+      float y = static_cast<float>(rand() % Const_Window::WINDOW_HEIGHT - 35.0f) + 35.0f;
       m_pellets[i]->setPos(x, y);
    }
 
@@ -72,7 +72,6 @@ GameHandler::Update()
 
       m_snakeHand.Update(dt.asSeconds(), (int)m_input);
       m_scorePanel.setAngle(m_snakeHand.getAngle());
-//      m_scoreHandler.setAngle(m_snakeHand.getAngle());
 
       CheckCollition();
 
@@ -118,7 +117,6 @@ GameHandler::Draw()
 
    // Score
    m_scorePanel.Draw(*m_gameWindow);
-// m_scoreHandler.Draw(*m_gameWindow);
 
    m_gameWindow->display();
 }
@@ -128,8 +126,6 @@ GameHandler::loadResource()
 {
    m_bgTexture.loadFromFile("Resources\\Textures\\bg_earth.png");
    m_bgSprite.setTexture(m_bgTexture);
-
-//   m_font.loadFromFile("Resources\\Fonts\\Retro Stereo Wide.ttf");
 
    m_pelletsBuffer.loadFromFile("Resources\\Sound\\notification.flac");
    m_sound.setBuffer(m_pelletsBuffer);
@@ -210,13 +206,13 @@ GameHandler::CheckCollition()
          m_sound.play();
 
          m_scorePanel.addPoints(m_pellets[i]->getValue());
-//       m_scoreHandler.addScore(m_pellets[i]->getValue());
+
          m_snakeHand.addBody();
          m_snakeHand.addSpeed(1.0f);
 
          // Spawn new pellets
          float x = static_cast<float>(rand() % Const_Window::WINDOW_WIDTH);
-         float y = static_cast<float>(rand() % Const_Window::WINDOW_HEIGHT);
+         float y = static_cast<float>(rand() % Const_Window::WINDOW_HEIGHT - 35.0f) + 35.0f;
          m_pellets[i]->setPos(x, y);
 
          return true;
@@ -235,7 +231,7 @@ GameHandler::CheckCollition()
          m_sound.play();
 
          m_scorePanel.resetScore();
-//       m_scoreHandler.resetScore();
+
          m_snakeHand.die();
       }
    }
