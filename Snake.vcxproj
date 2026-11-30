@@ -22,6 +22,7 @@
     <ClCompile Include="src\gamehandler.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\mainhandler.cpp" />
+    <ClCompile Include="src\panel.cpp" />
     <ClCompile Include="src\pellets.cpp" />
     <ClCompile Include="src\scorehandler.cpp" />
     <ClCompile Include="src\snake.cpp" />
@@ -33,16 +34,19 @@
     <ClInclude Include="header\gamehandler.h" />
     <ClInclude Include="header\globals.h" />
     <ClInclude Include="header\mainhandler.h" />
+    <ClInclude Include="header\panel.h" />
     <ClInclude Include="header\pellets.h" />
+    <ClInclude Include="header\resource.h" />
     <ClInclude Include="header\scorehandler.h" />
     <ClInclude Include="header\snake.h" />
     <ClInclude Include="header\snakebody.h" />
     <ClInclude Include="header\snakehandler.h" />
     <ClInclude Include="header\snakehead.h" />
-    <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="latex\snake_game.tex" />
     <None Include="ResTempl.rct" />
+    <None Include="latex\gdd.tex" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Snake.rc" />
@@ -187,6 +191,9 @@
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="BuildLatexDocumentation" AfterTargets="Build" Condition="'$(Configuration)'=='Release'">
+    <Exec Command="call &quot;$(ProjectDir)latex\build-doc.bat&quot;" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

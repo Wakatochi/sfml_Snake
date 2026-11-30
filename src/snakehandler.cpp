@@ -208,7 +208,7 @@ SnakeHandler::Update(float dt, int input)
       m_snake[(int)INDEX::INDEX_HEAD + 1]->setVel(m_snake[(int)INDEX::INDEX_HEAD]->getXvel(), m_snake[(int)INDEX::INDEX_HEAD]->getYvel());
    }
 
-   if(m_snake[(int)INDEX::INDEX_HEAD]->getYpos() < -25.0f)
+   if(m_snake[(int)INDEX::INDEX_HEAD]->getYpos() < 5.0f)
    {
       m_snake[(int)INDEX::INDEX_HEAD]->setYpos(WINDOW_HEIGHT + 25.0f);
 
@@ -217,7 +217,7 @@ SnakeHandler::Update(float dt, int input)
    }
    else if(m_snake[(int)INDEX::INDEX_HEAD]->getYpos() > WINDOW_HEIGHT + 25.0f)
    {
-      m_snake[(int)INDEX::INDEX_HEAD]->setYpos(-25.0f);
+      m_snake[(int)INDEX::INDEX_HEAD]->setYpos(5.0f);
 
       dynamic_cast<SnakeBody*>(m_snake[(int)INDEX::INDEX_HEAD + 1])->setUseVelocityVector(true);
       m_snake[(int)INDEX::INDEX_HEAD + 1]->setVel(m_snake[(int)INDEX::INDEX_HEAD]->getXvel(), m_snake[(int)INDEX::INDEX_HEAD]->getYvel());
@@ -272,7 +272,7 @@ SnakeHandler::Update(float dt, int input)
             }
          }
 
-         if(m_snake[i]->getYpos() < -25.0f)
+         if(m_snake[i]->getYpos() < 5.0f)
          {
             m_snake[i]->setYpos(WINDOW_HEIGHT + 25.0f);
 
@@ -285,7 +285,7 @@ SnakeHandler::Update(float dt, int input)
          }
          else if(m_snake[i]->getYpos() > WINDOW_HEIGHT + 25.0f)
          {
-            m_snake[i]->setYpos(-25.0f);
+            m_snake[i]->setYpos(5.0f);
 
             dynamic_cast<SnakeBody*>(m_snake[i])->setUseVelocityVector(false);
             if(i < (m_snakeLenght - 1))

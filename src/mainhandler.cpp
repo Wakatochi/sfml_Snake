@@ -12,19 +12,20 @@ MainHandler::MainHandler()
 
 MainHandler::~MainHandler()
 {
+   delete m_game;
+   
    if(m_MainWindow != NULL)
    {
       delete m_MainWindow;
       m_MainWindow = NULL;
    }
-
-   delete m_game;
 }
 
 void
 MainHandler::initWindow()
 {
    m_MainWindow = new RenderWindow(VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), "Snake");
+   m_MainWindow->setPosition(Vector2i(WINDOW_POSITION_X, WINDOW_POSITION_Y));
 }
 
 void

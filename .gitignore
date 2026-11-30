@@ -31,3 +31,7 @@ Snake
 *.wav
 /Snake/x64/Release/Snake.tlog
 *.aps
+*.aux
+*.out
+*.pdf
+*.toc
