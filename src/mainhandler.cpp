@@ -7,11 +7,13 @@ MainHandler::MainHandler()
 
    initWindow();
 
+   m_mainMenu = new MainMenuHandler(m_MainWindow);
    m_game = new GameHandler(m_MainWindow);
 }
 
 MainHandler::~MainHandler()
 {
+   delete m_mainMenu;
    delete m_game;
    
    if(m_MainWindow != NULL)
@@ -31,21 +33,22 @@ MainHandler::initWindow()
 void
 MainHandler::updateMenu()
 {
-
+    m_mainMenu->Update();
+    m_mainMenu->Draw();
 }
 
 void
 MainHandler::updateGame()
 {
    m_game->Update();
-
    m_game->Draw();
 }
 
 int
 MainHandler::Run()
 {
-   m_state = MAINSTATE::MAIN_GAME;
+   m_state = MAINSTATE::MAIN_MENU;
+   // m_state = MAINSTATE::MAIN_GAME;
 
    while(m_MainWindow->isOpen())
    {

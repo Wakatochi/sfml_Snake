@@ -60,7 +60,6 @@ class GameHandler
       int m_nrOfPellets;
 
       RenderWindow* m_gameWindow;
-//      Font m_font;
       Texture m_bgTexture;
       Sprite m_bgSprite;
       SoundBuffer m_pelletsBuffer;
@@ -70,7 +69,6 @@ class GameHandler
       Clock m_currentClock;
       GAMESTATE m_gameState;
       SnakeHandler m_snakeHand;
-//      ScoreHandler m_scoreHandler;
       Pellets* m_pellets[10];
       SnakeHandler::INPUT m_input;
       Panel m_scorePanel;

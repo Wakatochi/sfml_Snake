@@ -126,6 +126,7 @@ GameHandler::loadResource()
 {
    m_bgTexture.loadFromFile("Resources\\Textures\\bg_earth.png");
    m_bgSprite.setTexture(m_bgTexture);
+   m_bgSprite.setScale(SCALE_FACTOR, SCALE_FACTOR);
 
    m_pelletsBuffer.loadFromFile("Resources\\Sound\\notification.flac");
    m_sound.setBuffer(m_pelletsBuffer);

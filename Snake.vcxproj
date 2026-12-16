@@ -19,9 +19,11 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\button.cpp" />
     <ClCompile Include="src\gamehandler.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\mainhandler.cpp" />
+    <ClCompile Include="src\mainmenuhandler.cpp" />
     <ClCompile Include="src\panel.cpp" />
     <ClCompile Include="src\pellets.cpp" />
     <ClCompile Include="src\scorehandler.cpp" />
@@ -31,9 +33,11 @@
     <ClCompile Include="src\snakehead.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="header\button.h" />
     <ClInclude Include="header\gamehandler.h" />
     <ClInclude Include="header\globals.h" />
     <ClInclude Include="header\mainhandler.h" />
+    <ClInclude Include="header\mainmenuhandler.h" />
     <ClInclude Include="header\panel.h" />
     <ClInclude Include="header\pellets.h" />
     <ClInclude Include="header\resource.h" />
@@ -65,26 +69,26 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
