@@ -47,8 +47,8 @@ MainHandler::updateGame()
 int
 MainHandler::Run()
 {
-   m_state = MAINSTATE::MAIN_MENU;
-   // m_state = MAINSTATE::MAIN_GAME;
+   //m_state = MAINSTATE::MAIN_MENU;
+    m_state = MAINSTATE::MAIN_GAME;
 
    while(m_MainWindow->isOpen())
    {

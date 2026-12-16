@@ -46,7 +46,7 @@ GameHandler::GameHandler(RenderWindow* window)
    // m_scoreHandler.initText(m_font);
 
    m_gameState = GAMESTATE::GAME_RUN;
-   m_music.play();
+//   m_music.play();
 }
 
 GameHandler::~GameHandler()
@@ -65,6 +65,10 @@ GameHandler::Update()
 {
    while(m_gameState == GAMESTATE::GAME_RUN)
    {
+      if(m_music.getStatus() == sf::Sound::Stopped)
+      {
+          m_music.play();
+      }
       Time dt = m_currentClock.restart();
 
       m_input = SnakeHandler::INPUT::NONE;
