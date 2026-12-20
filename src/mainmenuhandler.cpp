@@ -5,6 +5,11 @@ MainMenuHandler::MainMenuHandler()
 {
     m_gameWindow = NULL;
     m_buttonPressed = false;
+
+    for(int i = 0; i < BUTTONS; i++)
+    {
+        m_buttons[i] = NULL;
+    }
 }
 
 MainMenuHandler::MainMenuHandler(RenderWindow* window)
@@ -76,9 +81,11 @@ void MainMenuHandler::Update()
         case ButtonType::EXIT:
             m_gameWindow->close();
             break;
+
+        default:
+            break;
     }
 }
-
 
 void MainMenuHandler::Draw()
 {
