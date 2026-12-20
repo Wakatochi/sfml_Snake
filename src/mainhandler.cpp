@@ -41,14 +41,14 @@ void
 MainHandler::updateGame()
 {
    m_game->Update();
-   m_game->Draw();
+//   m_game->Draw();
 }
 
 int
 MainHandler::Run()
 {
-   //m_state = MAINSTATE::MAIN_MENU;
-    m_state = MAINSTATE::MAIN_GAME;
+   m_state = MAINSTATE::MAIN_MENU;
+   //m_state = MAINSTATE::MAIN_GAME;
 
    while(m_MainWindow->isOpen())
    {
