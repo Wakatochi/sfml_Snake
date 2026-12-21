@@ -62,7 +62,7 @@ MainHandler::updateMenu()
 void
 MainHandler::updateGame()
 {
-   m_game->Update();
+   m_game->Update(m_event);
 //   m_game->Draw();
 }
 
@@ -71,10 +71,10 @@ MainHandler::Run()
 {
    while(m_MainWindow->isOpen())
    {
-      bool mouseButtonReleased = false;
-
+      bool noEvent = true;
       while(m_MainWindow->pollEvent(m_event))
       {
+          noEvent = false;
           switch(m_event.type)
           {
               case Event::Closed:
@@ -85,6 +85,23 @@ MainHandler::Run()
                   break;
           }
 
+          switch(m_state)
+          {
+              case MAINSTATE::MAIN_MENU:
+                  updateMenu();
+                  break;
+
+              case MAINSTATE::MAIN_GAME:
+                  updateGame();
+                  break;
+
+              default:
+                  break;
+          }
+      }
+
+      if(noEvent)
+      {
           switch(m_state)
           {
               case MAINSTATE::MAIN_MENU:

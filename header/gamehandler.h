@@ -39,7 +39,7 @@ class GameHandler
       /// <summary>
       /// Update method for the GameHandler class.
       /// </summary>
-      void Update();
+      void Update(const Event& event);
 
       /// <summary>
       /// Draw method for the GameHandler class.
@@ -52,7 +52,7 @@ class GameHandler
          GAME_INIT  = 0,
          GAME_MENU  = 1,
          GAME_RUN   = 2,
-         GAME_PAUS  = 3,
+         GAME_PAUSE = 3,
          GAME_DYING = 4,
          GAME_QUIT  = 5
       };
@@ -75,7 +75,7 @@ class GameHandler
 
       void loadResource();
 
-      void HandleEvent();
+      void HandleEvent(const Event& event);
       void HandleKeyboardEvent(const Event& event);
 
       bool CheckCollition();
