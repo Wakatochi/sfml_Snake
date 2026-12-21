@@ -7,11 +7,15 @@ MainHandler::MainHandler()
 
    initWindow();
 
+   m_mainMenu = new MainMenuHandler(m_MainWindow);
    m_game = new GameHandler(m_MainWindow);
+
+   m_state = MAINSTATE::MAIN_MENU;
 }
 
 MainHandler::~MainHandler()
 {
+   delete m_mainMenu;
    delete m_game;
    
    if(m_MainWindow != NULL)
@@ -31,50 +35,86 @@ MainHandler::initWindow()
 void
 MainHandler::updateMenu()
 {
+    MainMenuHandler::MenuState state = m_mainMenu->Update(m_event);
+    m_mainMenu->Draw();
 
+    switch(state)
+    {
+        case MainMenuHandler::MenuState::START_STATE:
+            m_state = MAINSTATE::MAIN_GAME;
+            break;
+
+        case MainMenuHandler::MenuState::HIGHSCORES_STATE:
+            // Handle high scores state
+            break;
+
+        case MainMenuHandler::MenuState::SETTINGS_STATE:
+            // Handle settings state
+            break;
+
+        case MainMenuHandler::MenuState::MENU_STATE:
+        default:
+            // Do nothing, remain in menu state
+            break;
+    }
 }
 
 void
 MainHandler::updateGame()
 {
-   m_game->Update();
-
-   m_game->Draw();
+   m_game->Update(m_event);
+//   m_game->Draw();
 }
 
 int
 MainHandler::Run()
 {
-   m_state = MAINSTATE::MAIN_GAME;
-
    while(m_MainWindow->isOpen())
    {
-      Event event;
-      while(m_MainWindow->pollEvent(event))
+      bool noEvent = true;
+      while(m_MainWindow->pollEvent(m_event))
       {
-         switch(event.type)
-         {
-            case Event::Closed:
-               this->m_MainWindow->close();
-               break;
+          noEvent = false;
+          switch(m_event.type)
+          {
+              case Event::Closed:
+                  this->m_MainWindow->close();
+                  break;
 
-            default:
-               break;
-         }
+              default:
+                  break;
+          }
+
+          switch(m_state)
+          {
+              case MAINSTATE::MAIN_MENU:
+                  updateMenu();
+                  break;
+
+              case MAINSTATE::MAIN_GAME:
+                  updateGame();
+                  break;
+
+              default:
+                  break;
+          }
       }
 
-      switch(m_state)
+      if(noEvent)
       {
-         case MAINSTATE::MAIN_MENU:
-            updateMenu();
-            break;
+          switch(m_state)
+          {
+              case MAINSTATE::MAIN_MENU:
+                  updateMenu();
+                  break;
 
-         case MAINSTATE::MAIN_GAME:
-            updateGame();
-            break;
+              case MAINSTATE::MAIN_GAME:
+                  updateGame();
+                  break;
 
-         default:
-            break;
+              default:
+                  break;
+          }
       }
    }
 

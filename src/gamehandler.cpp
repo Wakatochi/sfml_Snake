@@ -46,7 +46,7 @@ GameHandler::GameHandler(RenderWindow* window)
    // m_scoreHandler.initText(m_font);
 
    m_gameState = GAMESTATE::GAME_RUN;
-   m_music.play();
+//   m_music.play();
 }
 
 GameHandler::~GameHandler()
@@ -61,40 +61,51 @@ GameHandler::~GameHandler()
 }
 
 void
-GameHandler::Update()
+GameHandler::Update(const Event& event)
 {
-   while(m_gameState == GAMESTATE::GAME_RUN)
+   Time dt = m_currentClock.restart();
+   switch(m_gameState)
+   //while(m_gameState == GAMESTATE::GAME_RUN)
    {
-      Time dt = m_currentClock.restart();
+      case GAMESTATE::GAME_RUN:
+         if(m_music.getStatus() == sf::Sound::Stopped)
+         {
+            m_music.play();
+         }
 
-      m_input = SnakeHandler::INPUT::NONE;
-      HandleEvent();
+         m_input = SnakeHandler::INPUT::NONE;
+         HandleEvent(event);
 
-      m_snakeHand.Update(dt.asSeconds(), (int)m_input);
-      m_scorePanel.setAngle(m_snakeHand.getAngle());
+         m_snakeHand.Update(dt.asSeconds(), (int)m_input);
+         m_scorePanel.setAngle(m_snakeHand.getAngle());
 
-      CheckCollition();
+         CheckCollition();
 
-      Draw();
-   }
+         Draw();
+         break;
 
-   while(m_gameState == GAMESTATE::GAME_PAUS)
-   {
-      HandleEvent();
+      case GAMESTATE::GAME_PAUSE:
+         HandleEvent(event);
 
-      Draw();
-   }
+         Draw();
+         break;
 
-   while(m_gameState == GAMESTATE::GAME_DYING)
-   {
-      while(m_sound.getStatus() == sf::Sound::Playing)
-      {
-         // Do nothing
-      }
+      case GAMESTATE::GAME_DYING:
+         while(m_sound.getStatus() == sf::Sound::Playing)
+         {
+            // Do nothing
+         }
 
-      m_snakeHand.resetSnake();
-      m_music.play();
-      m_gameState = GAMESTATE::GAME_RUN;
+         m_snakeHand.resetSnake();
+         m_music.play();
+         m_gameState = GAMESTATE::GAME_RUN;
+         break;
+
+      case GAMESTATE::GAME_INIT:
+      case GAMESTATE::GAME_MENU:
+      case GAMESTATE::GAME_QUIT:
+      default:
+          break;
    }
 }
 
@@ -126,6 +137,7 @@ GameHandler::loadResource()
 {
    m_bgTexture.loadFromFile("Resources\\Textures\\bg_earth.png");
    m_bgSprite.setTexture(m_bgTexture);
+   m_bgSprite.setScale(SCALE_FACTOR, SCALE_FACTOR);
 
    m_pelletsBuffer.loadFromFile("Resources\\Sound\\notification.flac");
    m_sound.setBuffer(m_pelletsBuffer);
@@ -137,20 +149,16 @@ GameHandler::loadResource()
 }
 
 void
-GameHandler::HandleEvent()
+GameHandler::HandleEvent(const Event& event)
 {
-   Event event;
-   while(m_gameWindow->pollEvent(event))
+   switch(event.type)
    {
-      switch(event.type)
-      {
-         case Event::KeyPressed:
-            HandleKeyboardEvent(event);
-            break;
+      case Event::KeyPressed:
+         HandleKeyboardEvent(event);
+         break;
 
-         default:
-            break;
-      }
+      default:
+         break;
    }
 }
 
@@ -162,10 +170,10 @@ GameHandler::HandleKeyboardEvent(const Event& event)
       case Keyboard::Escape:
          if(m_gameState == GAMESTATE::GAME_RUN || m_gameState == GAMESTATE::GAME_DYING)
          {
-            m_gameState = GAMESTATE::GAME_PAUS;
+            m_gameState = GAMESTATE::GAME_PAUSE;
          }
          // temporary solution to close the game when paused, since there is no menu implemented yet.
-         else if(m_gameState == GAMESTATE::GAME_PAUS)
+         else if(m_gameState == GAMESTATE::GAME_PAUSE)
          {
             m_gameWindow->close();
             m_gameState = GAMESTATE::GAME_QUIT;

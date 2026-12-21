@@ -39,7 +39,7 @@ class GameHandler
       /// <summary>
       /// Update method for the GameHandler class.
       /// </summary>
-      void Update();
+      void Update(const Event& event);
 
       /// <summary>
       /// Draw method for the GameHandler class.
@@ -52,7 +52,7 @@ class GameHandler
          GAME_INIT  = 0,
          GAME_MENU  = 1,
          GAME_RUN   = 2,
-         GAME_PAUS  = 3,
+         GAME_PAUSE = 3,
          GAME_DYING = 4,
          GAME_QUIT  = 5
       };
@@ -60,7 +60,6 @@ class GameHandler
       int m_nrOfPellets;
 
       RenderWindow* m_gameWindow;
-//      Font m_font;
       Texture m_bgTexture;
       Sprite m_bgSprite;
       SoundBuffer m_pelletsBuffer;
@@ -70,14 +69,13 @@ class GameHandler
       Clock m_currentClock;
       GAMESTATE m_gameState;
       SnakeHandler m_snakeHand;
-//      ScoreHandler m_scoreHandler;
       Pellets* m_pellets[10];
       SnakeHandler::INPUT m_input;
       Panel m_scorePanel;
 
       void loadResource();
 
-      void HandleEvent();
+      void HandleEvent(const Event& event);
       void HandleKeyboardEvent(const Event& event);
 
       bool CheckCollition();

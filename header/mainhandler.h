@@ -3,7 +3,9 @@
 #define MAINHANDLER_H
 
 #include <SFML/Graphics.hpp>
+
 #include "gamehandler.h"
+#include "mainmenuhandler.h"
 
 using namespace sf;
 
@@ -23,9 +25,11 @@ class MainHandler
          MAIN_GAME = 2,
       };
 
+      Event m_event;
       MAINSTATE m_state;
       RenderWindow* m_MainWindow;
 
+      MainMenuHandler* m_mainMenu;
       GameHandler* m_game;
 
       void initWindow();
