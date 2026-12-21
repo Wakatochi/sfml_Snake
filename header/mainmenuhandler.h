@@ -11,10 +11,18 @@ using namespace sf;
 class MainMenuHandler
 {
     public:
+        enum class MenuState
+        {
+            START_STATE,
+            HIGHSCORES_STATE,
+            SETTINGS_STATE,
+            MENU_STATE
+        };
+
         MainMenuHandler();
         MainMenuHandler(RenderWindow* window);
         ~MainMenuHandler();
-        void Update();
+        MenuState Update(const Event& event);
         void Draw();
 
     private:
@@ -36,6 +44,7 @@ class MainMenuHandler
         constexpr static int STATES = 2;
 
         bool m_buttonPressed;
+        bool m_buttonReleased;
 
         RenderWindow* m_gameWindow;
         Texture m_bgTexture;
@@ -46,6 +55,9 @@ class MainMenuHandler
         Button* m_buttons[BUTTONS];
 
         void loadResource();
+        void handleEvent(const Event& event);
+        void handleKeyboardEvent(const Event& event);
+        void handleMouseEvent(const Event& event);
 };
 
 #endif

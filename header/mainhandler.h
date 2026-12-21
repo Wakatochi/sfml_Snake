@@ -25,6 +25,7 @@ class MainHandler
          MAIN_GAME = 2,
       };
 
+      Event m_event;
       MAINSTATE m_state;
       RenderWindow* m_MainWindow;
 

@@ -5,6 +5,7 @@ MainMenuHandler::MainMenuHandler()
 {
     m_gameWindow = NULL;
     m_buttonPressed = false;
+    m_buttonReleased = false;
 
     for(int i = 0; i < BUTTONS; i++)
     {
@@ -44,17 +45,22 @@ MainMenuHandler::~MainMenuHandler()
     }
 }
 
-void MainMenuHandler::Update()
+MainMenuHandler::MenuState
+MainMenuHandler::Update(const Event& event)
 {
     m_gameWindow->setMouseCursorVisible(true);
+    m_buttonReleased = false;
+
     int buttunPressed = -1;
+    handleEvent(event);
 
     for(int i = 0; i < BUTTONS; i++)
     {
         if(m_buttons[i]->isMouseOver(m_gameWindow->mapPixelToCoords(Mouse::getPosition(*m_gameWindow))))
         {
             m_buttons[i]->setTexture(m_buttonTextures[i][ButtonState::HOVER]);
-            if(Mouse::isButtonPressed(Mouse::Left))
+            //if(Mouse::isButtonPressed(Mouse::Left))
+            if(m_buttonReleased)
             {
                 // Handle button press event
                 // Create fallback functions
@@ -70,19 +76,19 @@ void MainMenuHandler::Update()
     switch(buttunPressed)
     {
         case ButtonType::START:
-            // Handle start button press
-            break;
+            return MenuState::START_STATE;
+
         case ButtonType::HIGHSCORES:
-            // Handle high scores button press
-            break;
+            return MenuState::HIGHSCORES_STATE;
+
         case ButtonType::SETTINGS:
-            // Handle settings button press
-            break;
+            return MenuState::SETTINGS_STATE;
+
         case ButtonType::EXIT:
             m_gameWindow->close();
-            break;
 
         default:
+            return MenuState::MENU_STATE;
             break;
     }
 }
@@ -121,3 +127,48 @@ void MainMenuHandler::loadResource()
     m_buttonTextures[ButtonType::EXIT][ButtonState::HOVER].loadFromFile("Resources\\Textures\\buttons\\quitButtonHover.png");
 }
 
+void
+MainMenuHandler::handleEvent(const Event& event)
+{
+   switch(event.type)
+   {
+      case Event::KeyPressed:
+         handleKeyboardEvent(event);
+         break;
+
+      case Event::MouseButtonReleased:
+         handleMouseEvent(event);
+         break;
+
+      default:
+         break;
+   }
+}
+
+void
+MainMenuHandler::handleMouseEvent(const Event& event)
+{
+    switch(event.mouseButton.button)
+    {
+        case Mouse::Left:
+           m_buttonReleased = true;
+           break;
+
+        default:
+            break;
+    }
+}
+
+void
+MainMenuHandler::handleKeyboardEvent(const Event& event)
+{
+    switch(event.key.code)
+    {
+        case Keyboard::Escape:
+            m_gameWindow->close();
+            break;
+
+        default:
+            break;
+    }
+}
