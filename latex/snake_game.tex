@@ -10,6 +10,9 @@ It contains game design information including lose conditions, game states, cont
 	\item \url{https://www.nuclino.com/articles/game-design-document-template}
 \end{enumerate}
 
+The source code for the game is available at
+GitHub: \url{https://github.com/Wakatochi/sfml_Snake}
+
 \section{Specification}
 
 \subsection{Concept}
@@ -54,7 +57,7 @@ The world is static and consists of a single screen.
 The snake can wrap around the screen: when it travels beyond one edge, it returns from the opposite edge.
 
 The music is calm.
-The original design document identifies ``Life Stream'' from \emph{Final Fantasy VII} by Nobuo Uematsu as the intended music.
+``Life Stream'' from \emph{Final Fantasy VII} by Nobuo Uematsu.
 
 \subsection{Objects}
 
@@ -115,8 +118,72 @@ Pressing \texttt{Esc} during gameplay pauses the game and displays the in-game m
 The code is written in C++ using the SFML API as the graphics and game engine.
 The game is developed in Microsoft Visual Studio. GIMP is used to create sprites.
 
+All code is written, hovewer, GitHub Copilot is used to assist in debugging and generating documentation.
+Some of the background images are AI-generated with Nano Banana.
+
 The project intentionally uses an older C++ memory-allocation style for training.
 Smart pointers are not used in the original design.
+
+\subsection{Software Architecture}
+The game is a single-process C++ application. The entry point creates \texttt{MainHandler},
+which owns the SFML window and routes control between the main menu and gameplay.
+\texttt{GameHandler} coordinates gameplay input, updates, collisions, and drawing, delegating snake behavior, pellets, and the score display to smaller components.
+The bottom row shows shared framework and asset dependencies; arrows show control flow.
+
+\begin{figure}[htbp]
+	\centering
+	\resizebox{\linewidth}{!}{%
+	\setlength{\unitlength}{1mm}
+	\begin{picture}(160,114)
+		\put(55,100){\framebox(50,11){\shortstack{\texttt{main.cpp}\\Application entry point}}}
+		\put(80,100){\vector(0,-1){9}}
+		\put(35,77){\framebox(90,14){\shortstack{\texttt{MainHandler}\\Owns window; routes menu/game state}}}
+
+		\put(80,77){\line(0,-1){5}}
+		\put(35,72){\line(1,0){90}}
+		\put(35,72){\vector(0,-1){5}}
+		\put(125,72){\vector(0,-1){5}}
+		\put(5,53){\framebox(60,14){\shortstack{\texttt{MainMenuHandler}\\Menu buttons and navigation}}}
+		\put(95,53){\framebox(60,14){\shortstack{\texttt{GameHandler}\\Input, game state, update/draw}}}
+
+		\put(125,53){\line(0,-1){7}}
+		\put(25,46){\line(1,0){110}}
+		\put(25,46){\vector(0,-1){6}}
+		\put(80,46){\vector(0,-1){6}}
+		\put(135,46){\vector(0,-1){6}}
+		\put(0,25){\framebox(50,15){\shortstack{\texttt{SnakeHandler}\\Movement and growth}}}
+		\put(55,25){\framebox(50,15){\shortstack{Pellets and\\collision checks}}}
+		\put(110,25){\framebox(50,15){\shortstack{Panel and\\ScoreHandler}}}
+
+		\put(0,3){\framebox(75,14){\shortstack{SFML\\Window, events, graphics, audio}}}
+		\put(85,3){\framebox(75,14){\shortstack{Game resources\\Textures, fonts, sound}}}
+	\end{picture}%
+	}
+	\caption{High-level software architecture of the Snake game.}
+\end{figure}
+
+\subsection{States}
+The game has two main states: Main menu and Gameplay.
+After the window is created, the game starts in the main menu state, which in turn contains sub-states.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth,height=0.25\textheight,keepaspectratio]{latex/images/MainStates.png}
+	\caption{Main states of the game.}
+\end{figure}
+
+\subsubsection{Main Menu}
+The main menu state handles the main menu and contains the high-score and settings sub-states.
+It can transition to the gameplay state, which is entered when the player starts a new game.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth,height=0.25\textheight,keepaspectratio]{latex/images/MainMenuState.png}
+	\caption{Main menu state and its sub-states.}
+\end{figure}
+
+\subsubsection{Gameplay}
+The gameplay state handles the game loop and contains the pause menu sub-state.
 
 \subsection{Algorithms}
 
@@ -144,13 +211,13 @@ xVel = cos(Angle);
 yVel = sin(Angle);
 
 xPos = xPos + xVel;
-yPos = yPos + xVel;
+yPos = yPos + yVel;
 \end{verbatim}
 
 The sign of \texttt{RotationSpeed} depends on player input.
 Right input applies positive rotation and left input applies negative rotation.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.8\textwidth,height=0.25\textheight,keepaspectratio]{latex/images/unitcircle.png}
 	\caption{The unit circle. Note that it is inverted since 'y' increase downwards}
